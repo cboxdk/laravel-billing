@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.11.7] - 2026-12-05
+
+### Changes
+
+The laravel-tax constraint now allows 0.24 (`^0.17 || ^0.18 || ^0.19 || ^0.20 || ^0.21 || ^0.22 || ^0.23 || ^0.24`). Tax 0.24 reads `vat: in_base_at_line_rate` on deposit rows and flags a deposit whose VAT treatment it does not know. The engine uses neither deposits nor rate limits, so nothing here changes; the gate passes against v0.24.0.
+
 ## [0.11.6] - 2026-11-23
 
 ### Changes
