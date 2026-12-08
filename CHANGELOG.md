@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Changes
+
+The laravel-tax constraint now allows 0.25 (`^0.17 || ^0.18 || ^0.19 || ^0.20 || ^0.21 || ^0.22 || ^0.23 || ^0.24 || ^0.25`). Tax 0.25 reads register schema 2.11: per-item levies and percentage deposits go on the line as their own charges, and minimum-price rows are never charged. The engine uses neither, so nothing here changes; the gate passes against v0.25.2. Without it a host cannot load a register release on schema 2.11, which is what Cbox Tax publishes now.
+
 ## [0.11.7] - 2026-12-05
 
 ### Changes
