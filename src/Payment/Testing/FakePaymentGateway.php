@@ -51,6 +51,9 @@ class FakePaymentGateway implements PaymentGateway
     /** @var array<string, list<PaymentMethod>> */
     private array $methods = [];
 
+    /** The country the next attached method reports ({@see withMethodCountry()}). */
+    private ?string $methodCountry = null;
+
     public function __construct(
         private PaymentResult $result,
         private ?PaymentResult $refundResult = null,
@@ -60,6 +63,14 @@ class FakePaymentGateway implements PaymentGateway
     public function name(): string
     {
         return 'fake';
+    }
+
+    /** Methods attached from now on report `$country`, as a card's issuing country. */
+    public function withMethodCountry(?string $country): self
+    {
+        $this->methodCountry = $country;
+
+        return $this;
     }
 
     public function charge(PaymentIntent $intent): PaymentResult
@@ -141,6 +152,7 @@ class FakePaymentGateway implements PaymentGateway
             expMonth: 12,
             expYear: 2030,
             isDefault: $isDefault,
+            country: $this->methodCountry,
         );
 
         $this->methods[$account][] = $method;
@@ -158,6 +170,7 @@ class FakePaymentGateway implements PaymentGateway
                 expMonth: $method->expMonth,
                 expYear: $method->expYear,
                 isDefault: $method->id === $paymentMethodId,
+                country: $method->country,
             ),
             $this->methods[$account] ?? [],
         );
