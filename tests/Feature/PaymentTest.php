@@ -112,6 +112,16 @@ it('attaches, lists, and re-defaults payment methods per account', function () {
         ->and($methods[1]->isDefault)->toBeTrue();
 });
 
+it('carries the country the gateway reports for a saved method, and keeps it across a default change', function () {
+    $gateway = (new FakePaymentGateway(PaymentResult::succeeded('ch_1')))->withMethodCountry('SE');
+
+    expect($gateway->attachPaymentMethod('org_1', 'pm_a')->country)->toBe('SE');
+    $gateway->withMethodCountry(null)->attachPaymentMethod('org_1', 'pm_b');
+    $gateway->setDefaultPaymentMethod('org_1', 'pm_b');
+
+    expect(array_map(static fn ($m) => $m->country, $gateway->paymentMethods('org_1')))->toBe(['SE', null]);
+});
+
 it('records and re-defaults, then detaches payment methods idempotently', function () {
     $gateway = new FakePaymentGateway(PaymentResult::succeeded('ch_1'));
 
