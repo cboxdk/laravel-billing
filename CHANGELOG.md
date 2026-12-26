@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.11.9] - 2026-12-26
+
 ### Added
 
 `PaymentMethod` carries an optional `country`: the ISO 3166-1 alpha-2 country the gateway reports for a saved method, which is a card's issuing country or the country of the bank a debit is drawn on. A host can use it as evidence of where a consumer lives. It defaults to null, so gateways and hosts that do not set it are unchanged. `FakePaymentGateway::withMethodCountry()` sets it in tests.
